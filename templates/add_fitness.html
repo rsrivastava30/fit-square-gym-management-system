@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Add Fitness Record</h1>
+        <p>BMI will be calculated automatically using height and weight</p>
+    </div>
+</div>
+
+<form method="POST" class="form-box">
+    <select name="member_id" required>
+        <option value="">Select Member</option>
+        {% for member in members %}
+        <option value="{{ member.member_id }}">{{ member.name }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="number" step="0.01" name="height" placeholder="Height in meters e.g. 1.65" required>
+    <input type="number" step="0.01" name="weight" placeholder="Weight in kg e.g. 65" required>
+
+    <select name="goal" required>
+        <option value="">Select Fitness Goal</option>
+        <option value="Weight Loss">Weight Loss</option>
+        <option value="Muscle Gain">Muscle Gain</option>
+        <option value="General Fitness">General Fitness</option>
+    </select>
+
+    <input type="date" name="record_date" required>
+
+    <button type="submit">Save Fitness Record</button>
+</form>
+
+{% endblock %}

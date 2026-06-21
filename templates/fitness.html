@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Fitness Tracking</h1>
+        <p>Track member height, weight, BMI, goals and progress records</p>
+    </div>
+</div>
+
+<a class="btn" href="{{ url_for('add_fitness') }}">+ Add Fitness Record</a>
+
+<div class="filter-panel">
+    <input type="text" id="fitnessSearch" placeholder="Search instantly by member, BMI, goal or category...">
+
+    <select id="bmiCategoryFilter">
+        <option value="">All BMI Categories</option>
+        <option value="Underweight">Underweight</option>
+        <option value="Normal">Normal</option>
+        <option value="Overweight">Overweight</option>
+        <option value="Obese">Obese</option>
+    </select>
+
+    <select id="fitnessGoalFilter">
+        <option value="">All Goals</option>
+        <option value="Weight Loss">Weight Loss</option>
+        <option value="Muscle Gain">Muscle Gain</option>
+        <option value="General Fitness">General Fitness</option>
+    </select>
+</div>
+
+<table id="fitnessTable">
+    <tr>
+        <th>S.No.</th>
+        <th>Member Name</th>
+        <th>Height</th>
+        <th>Weight</th>
+        <th>BMI</th>
+        <th>Category</th>
+        <th>Goal</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for record in fitness_records %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ record.name }}</td>
+        <td>{{ record.height }} m</td>
+        <td>{{ record.weight }} kg</td>
+        <td>{{ record.bmi }}</td>
+
+        <td>
+            {% if record.bmi < 18.5 %}
+                <span class="badge underweight">Underweight</span>
+            {% elif record.bmi < 25 %}
+                <span class="badge normal">Normal</span>
+            {% elif record.bmi < 30 %}
+                <span class="badge overweight">Overweight</span>
+            {% else %}
+                <span class="badge obese">Obese</span>
+            {% endif %}
+        </td>
+
+        <td>{{ record.goal }}</td>
+        <td>{{ record.record_date }}</td>
+
+        <td>
+            <a class="delete-btn"
+               href="{{ url_for('delete_fitness', progress_id=record.progress_id) }}"
+               onclick="return confirm('Delete this fitness record?')">
+               Delete
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script>
+const fitnessSearch = document.getElementById("fitnessSearch");
+const bmiCategoryFilter = document.getElementById("bmiCategoryFilter");
+const fitnessGoalFilter = document.getElementById("fitnessGoalFilter");
+const fitnessRows = document.querySelectorAll("#fitnessTable tr:not(:first-child)");
+
+function filterFitness() {
+    const searchText = fitnessSearch.value.toLowerCase();
+    const bmiCategoryValue = bmiCategoryFilter.value.toLowerCase();
+    const goalValue = fitnessGoalFilter.value.toLowerCase();
+
+    fitnessRows.forEach(row => {
+        const rowText = row.innerText.toLowerCase();
+        const category = row.children[5].innerText.toLowerCase();
+        const goal = row.children[6].innerText.toLowerCase();
+
+        const searchMatch = rowText.includes(searchText);
+        const categoryMatch = !bmiCategoryValue || category === bmiCategoryValue;
+        const goalMatch = !goalValue || goal === goalValue;
+
+        row.style.display = searchMatch && categoryMatch && goalMatch ? "" : "none";
+    });
+}
+
+fitnessSearch.addEventListener("input", filterFitness);
+bmiCategoryFilter.addEventListener("change", filterFitness);
+fitnessGoalFilter.addEventListener("change", filterFitness);
+</script>
+
+{% endblock %}

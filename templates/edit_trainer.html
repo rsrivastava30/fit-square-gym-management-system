@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Edit Trainer</h1>
+        <p>Update trainer details and specialization</p>
+    </div>
+</div>
+
+<form method="POST" class="form-box">
+    <input type="text" name="trainer_name" value="{{ trainer.trainer_name }}" required>
+
+    <select name="specialization" required>
+        <option value="Strength Training" {% if trainer.specialization == 'Strength Training' %}selected{% endif %}>Strength Training</option>
+        <option value="Weight Loss" {% if trainer.specialization == 'Weight Loss' %}selected{% endif %}>Weight Loss</option>
+        <option value="CrossFit" {% if trainer.specialization == 'CrossFit' %}selected{% endif %}>CrossFit</option>
+        <option value="Yoga and Flexibility" {% if trainer.specialization == 'Yoga and Flexibility' %}selected{% endif %}>Yoga and Flexibility</option>
+        <option value="General Fitness" {% if trainer.specialization == 'General Fitness' %}selected{% endif %}>General Fitness</option>
+    </select>
+
+    <input type="text" name="phone" value="{{ trainer.phone }}" required>
+    <input type="number" name="experience" value="{{ trainer.experience }}" required>
+
+    <button type="submit">Update Trainer</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Mark Attendance</h1>
+        <p>Select member and record present or absent status</p>
+    </div>
+</div>
+
+<form method="POST" class="form-box">
+    <select name="member_id" required>
+        <option value="">Select Member</option>
+        {% for member in members %}
+        <option value="{{ member.member_id }}">{{ member.name }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="date" name="attendance_date" required>
+
+    <select name="status" required>
+        <option value="">Select Status</option>
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+    </select>
+
+    <button type="submit">Save Attendance</button>
+</form>
+
+{% endblock %}

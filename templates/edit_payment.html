@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Edit Payment</h1>
+        <p>Update membership payment details and status</p>
+    </div>
+</div>
+
+<form method="POST" class="form-box">
+    <select name="member_id" required>
+        {% for member in members %}
+        <option value="{{ member.member_id }}" {% if payment.member_id == member.member_id %}selected{% endif %}>
+            {{ member.name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <select name="plan_id" required>
+        {% for plan in plans %}
+        <option value="{{ plan.plan_id }}" {% if payment.plan_id == plan.plan_id %}selected{% endif %}>
+            {{ plan.plan_name }} - ₹{{ plan.fees }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <input type="number" step="0.01" name="amount" value="{{ payment.amount }}" required>
+    <input type="date" id="payment_date" name="payment_date" value="{{ payment.payment_date }}">
+    <input type="date" id="due_date" name="due_date" value="{{ payment.due_date }}">
+
+    <select id="payment_status" name="payment_status" required>
+        <option value="Paid" {% if payment.payment_status == 'Paid' %}selected{% endif %}>Paid</option>
+        <option value="Pending" {% if payment.payment_status == 'Pending' %}selected{% endif %}>Pending</option>
+    </select>
+
+    <button type="submit">Update Payment</button>
+</form>
+
+<script>
+const status = document.getElementById('payment_status');
+const paymentDate = document.getElementById('payment_date');
+const dueDate = document.getElementById('due_date');
+
+function toggleDates() {
+    paymentDate.disabled = false;
+    dueDate.disabled = false;
+
+    if (status.value === "Paid") {
+        paymentDate.required = true;
+        dueDate.required = false;
+        dueDate.disabled = true;
+        dueDate.value = "";
+    } 
+    else if (status.value === "Pending") {
+        dueDate.required = true;
+        paymentDate.required = false;
+        paymentDate.disabled = true;
+        paymentDate.value = "";
+    }
+}
+
+status.addEventListener("change", toggleDates);
+toggleDates();
+</script>
+
+{% endblock %}

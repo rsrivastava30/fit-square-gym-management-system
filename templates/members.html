@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Member Management</h1>
+        <p>Manage gym members, fitness goals, and membership details</p>
+    </div>
+</div>
+
+<a class="btn" href="{{ url_for('add_member') }}">+ Add New Member</a>
+
+<div class="filter-panel">
+    <input type="text" id="memberSearch" placeholder="Search instantly by name, phone, goal, plan...">
+
+    <select id="genderFilter">
+        <option value="">All Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+    </select>
+
+    <select id="statusFilter">
+        <option value="">All Status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+    </select>
+
+    <select id="goalFilter">
+        <option value="">All Goals</option>
+        <option value="Weight Loss">Weight Loss</option>
+        <option value="Muscle Gain">Muscle Gain</option>
+        <option value="General Fitness">General Fitness</option>
+    </select>
+</div>
+
+<table id="membersTable">
+    <tr>
+        <th>S.No.</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Phone</th>
+        <th>Goal</th>
+        <th>Status</th>
+        <th>Plan</th>
+        <th>Action</th>
+    </tr>
+
+    {% for member in members %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ member.name }}</td>
+        <td>{{ member.age }}</td>
+        <td>{{ member.gender }}</td>
+        <td>{{ member.phone }}</td>
+        <td>{{ member.goal }}</td>
+        <td>
+            {% if member.status == 'Active' %}
+            <span class="badge-success">Active</span>
+            {% else %}
+            <span class="badge-danger">Inactive</span>
+            {% endif %}
+        </td>
+        <td>{{ member.plan_name }}</td>
+        <td>
+            <a class="edit-btn" href="{{ url_for('edit_member', member_id=member.member_id) }}">Edit</a>
+
+            <a class="delete-btn"
+            href="{{ url_for('delete_member', member_id=member.member_id) }}"
+            onclick="return confirm('Delete this member?')">
+            Delete
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script>
+const searchInput = document.getElementById("memberSearch");
+const genderFilter = document.getElementById("genderFilter");
+const statusFilter = document.getElementById("statusFilter");
+const goalFilter = document.getElementById("goalFilter");
+const rows = document.querySelectorAll("#membersTable tr:not(:first-child)");
+
+function filterMembers() {
+    const searchText = searchInput.value.toLowerCase();
+    const genderValue = genderFilter.value.toLowerCase();
+    const statusValue = statusFilter.value.toLowerCase();
+    const goalValue = goalFilter.value.toLowerCase();
+
+    rows.forEach(row => {
+        const rowText = row.innerText.toLowerCase();
+        const gender = row.children[3].innerText.toLowerCase();
+        const goal = row.children[5].innerText.toLowerCase();
+        const status = row.children[6].innerText.toLowerCase();
+
+        const searchMatch = rowText.includes(searchText);
+        const genderMatch = !genderValue || gender === genderValue;
+        const statusMatch = !statusValue || status === statusValue;
+        const goalMatch = !goalValue || goal === goalValue;
+
+        row.style.display = searchMatch && genderMatch && statusMatch && goalMatch ? "" : "none";
+    });
+}
+
+searchInput.addEventListener("input", filterMembers);
+genderFilter.addEventListener("change", filterMembers);
+statusFilter.addEventListener("change", filterMembers);
+goalFilter.addEventListener("change", filterMembers);
+</script>
+
+{% endblock %}

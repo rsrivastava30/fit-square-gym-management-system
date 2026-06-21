@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Overview of gym performance and fitness activity</p>
+    </div>
+</div>
+
+<div class="cards">
+    <div class="card fade-up">
+        <span>👥</span>
+        <h3>Total Members</h3>
+        <p class="counter" data-target="{{ total_members }}">0</p>
+    </div>
+
+    <div class="card fade-up delay-1">
+        <span>✅</span>
+        <h3>Active Members</h3>
+        <p class="counter" data-target="{{ active_members }}">0</p>
+    </div>
+
+    <div class="card fade-up delay-2">
+        <span>💪</span>
+        <h3>Total Trainers</h3>
+        <p class="counter" data-target="{{ total_trainers }}">0</p>
+    </div>
+
+    <div class="card fade-up delay-3">
+        <span>💰</span>
+        <h3>Total Revenue</h3>
+        <p class="counter" data-target="{{ revenue }}">0</p>
+    </div>
+
+    <div class="card fade-up delay-4">
+        <span>⏳</span>
+        <h3>Pending Dues</h3>
+        <p class="counter" data-target="{{ pending_dues }}">0</p>
+    </div>
+
+    <div class="card fade-up delay-4">
+        <span>📅</span>
+        <h3>Today's Attendance</h3>
+        <p class="counter" data-target="{{ today_attendance }}">0</p>
+    </div>
+</div>
+
+<div class="welcome-panel fade-up">
+    <h2>Fit Sqaure Analytics</h2>
+    <p>This system helps gym administrators manage members, trainers, memberships, attendance, payments and fitness progress through a clean data-driven dashboard.</p>
+</div>
+
+<div class="recent-grid">
+
+    <div class="recent-card">
+        <h3>Recent Members</h3>
+        {% for member in recent_members %}
+        <div class="recent-item">
+            <strong>{{ member.name }}</strong>
+            <span>{{ member.goal }} • {{ member.join_date }}</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="recent-card">
+        <h3>Recent Payments</h3>
+        {% for payment in recent_payments %}
+        <div class="recent-item">
+            <strong>{{ payment.name }} - ₹{{ payment.amount }}</strong>
+            <span>{{ payment.payment_status }} • {{ payment.payment_date }}</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="recent-card">
+        <h3>Recent Attendance</h3>
+        {% for att in recent_attendance %}
+        <div class="recent-item">
+            <strong>{{ att.name }}</strong>
+            <span>{{ att.status }} • {{ att.attendance_date }}</span>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<script>
+const counters = document.querySelectorAll('.counter');
+
+counters.forEach(counter => {
+    const target = Number(counter.getAttribute('data-target'));
+    let current = 0;
+    const increment = target / 60;
+
+    function updateCounter() {
+        if (current < target) {
+            current += increment;
+            counter.innerText = Math.ceil(current);
+            requestAnimationFrame(updateCounter);
+        } else {
+            counter.innerText = target;
+        }
+    }
+
+    updateCounter();
+});
+</script>
+
+{% endblock %}

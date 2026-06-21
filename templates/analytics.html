@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Analytics Dashboard</h1>
+        <p>Visual insights into gym performance, attendance, revenue and fitness progress</p>
+    </div>
+</div>
+
+<div class="analytics-grid">
+    <div class="chart-card">
+        <h3>Fitness Goal Distribution</h3>
+        <canvas id="goalChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>BMI Category Analysis</h3>
+        <canvas id="bmiChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Attendance Analysis</h3>
+        <canvas id="attendanceChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Revenue Status</h3>
+        <canvas id="revenueChart"></canvas>
+    </div>
+
+    <div class="chart-card full-width">
+        <h3>Membership Plan Distribution</h3>
+        <canvas id="planChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+Chart.defaults.font.family = "'Segoe UI', Arial, sans-serif";
+Chart.defaults.color = "#64748b";
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.boxWidth = 10;
+
+const goalLabels = {{ goal_labels | tojson }};
+const goalValues = {{ goal_values | tojson }};
+
+const attendanceLabels = {{ attendance_labels | tojson }};
+const attendanceValues = {{ attendance_values | tojson }};
+
+const planLabels = {{ plan_labels | tojson }};
+const planValues = {{ plan_values | tojson }};
+
+const revenueLabels = {{ revenue_labels | tojson }};
+const revenueValues = {{ revenue_values | tojson }};
+
+const bmiLabels = {{ bmi_labels | tojson }};
+const bmiValues = {{ bmi_values | tojson }};
+
+const premiumColors = [
+    "#10b981", "#6366f1", "#f59e0b", "#ec4899",
+    "#06b6d4", "#8b5cf6", "#f43f5e", "#84cc16"
+];
+
+const softGrid = {
+    color: "rgba(148, 163, 184, 0.18)",
+    drawBorder: false
+};
+
+const tooltipStyle = {
+    backgroundColor: "#020617",
+    titleColor: "#ffffff",
+    bodyColor: "#d1fae5",
+    padding: 14,
+    cornerRadius: 12,
+    displayColors: true
+};
+
+const doughnutAnimation = {
+    duration: 2200,
+    easing: "easeOutQuart",
+    animateRotate: true,
+    animateScale: true
+};
+
+const pieAnimation = {
+    duration: 2200,
+    easing: "easeOutQuart",
+    animateRotate: true,
+    animateScale: true
+};
+
+const barAnimation = {
+    duration: 1800,
+    easing: "easeOutQuart"
+};
+
+const barProgressAnimation = {
+    y: {
+        from: (ctx) => ctx.chart.scales.y.getPixelForValue(0),
+        delay: (ctx) => ctx.dataIndex * 180,
+        duration: 1600,
+        easing: "easeOutQuart"
+    }
+};
+
+new Chart(document.getElementById('goalChart'), {
+    type: 'doughnut',
+    data: {
+        labels: goalLabels,
+        datasets: [{
+            data: goalValues,
+            backgroundColor: ["#10b981", "#6366f1", "#f59e0b"],
+            borderColor: "#ffffff",
+            borderWidth: 4,
+            hoverOffset: 14
+        }]
+    },
+    options: {
+        responsive: true,
+        cutout: "68%",
+        animation: doughnutAnimation,
+        plugins: {
+            tooltip: tooltipStyle,
+            legend: { position: "bottom" }
+        }
+    }
+});
+
+new Chart(document.getElementById('bmiChart'), {
+    type: 'bar',
+    data: {
+        labels: bmiLabels,
+        datasets: [{
+            label: 'Members',
+            data: bmiValues,
+            backgroundColor: ["#38bdf8", "#10b981", "#f59e0b", "#f43f5e"],
+            borderRadius: 14,
+            barThickness: 42
+        }]
+    },
+    options: {
+        responsive: true,
+        animation: barAnimation,
+        animations: barProgressAnimation,
+        plugins: {
+            tooltip: tooltipStyle,
+            legend: { display: false }
+        },
+        scales: {
+            x: { grid: { display: false } },
+            y: {
+                beginAtZero: true,
+                grid: softGrid,
+                ticks: { precision: 0 }
+            }
+        }
+    }
+});
+
+new Chart(document.getElementById('attendanceChart'), {
+    type: 'pie',
+    data: {
+        labels: attendanceLabels,
+        datasets: [{
+            data: attendanceValues,
+            backgroundColor: ["#10b981", "#f43f5e"],
+            borderColor: "#ffffff",
+            borderWidth: 4,
+            hoverOffset: 12
+        }]
+    },
+    options: {
+        responsive: true,
+        animation: pieAnimation,
+        plugins: {
+            tooltip: tooltipStyle,
+            legend: { position: "bottom" }
+        }
+    }
+});
+
+new Chart(document.getElementById('revenueChart'), {
+    type: 'bar',
+    data: {
+        labels: revenueLabels,
+        datasets: [{
+            label: 'Amount',
+            data: revenueValues,
+            backgroundColor: ["#22c55e", "#fb7185"],
+            borderRadius: 14,
+            barThickness: 45
+        }]
+    },
+    options: {
+        responsive: true,
+        animation: barAnimation,
+        animations: barProgressAnimation,
+        plugins: {
+            tooltip: tooltipStyle,
+            legend: { display: false }
+        },
+        scales: {
+            x: { grid: { display: false } },
+            y: {
+                beginAtZero: true,
+                grid: softGrid
+            }
+        }
+    }
+});
+
+new Chart(document.getElementById('planChart'), {
+    type: 'bar',
+    data: {
+        labels: planLabels,
+        datasets: [{
+            label: 'Members',
+            data: planValues,
+            backgroundColor: premiumColors,
+            borderRadius: 16,
+            barThickness: 50
+        }]
+    },
+    options: {
+        responsive: true,
+        animation: barAnimation,
+        animations: barProgressAnimation,
+        plugins: {
+            tooltip: tooltipStyle,
+            legend: { display: false }
+        },
+        scales: {
+            x: { grid: { display: false } },
+            y: {
+                beginAtZero: true,
+                grid: softGrid,
+                ticks: { precision: 0 }
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}

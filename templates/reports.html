@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Reports</h1>
+        <p>View consolidated reports for members, attendance, fitness progress and payments</p>
+    </div>
+</div>
+
+<div class="report-section">
+    <div class="report-header">
+    <h2>Member Report</h2>
+
+    <a class="mini-export-btn"
+       href="{{ url_for('export_members') }}">
+       Export CSV
+    </a>
+    </div>
+    <table>
+        <tr>
+            <th>S.No.</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Goal</th>
+            <th>Status</th>
+            <th>Plan</th>
+        </tr>
+
+        {% for member in member_report %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ member.name }}</td>
+            <td>{{ member.age }}</td>
+            <td>{{ member.gender }}</td>
+            <td>{{ member.phone }}</td>
+            <td>{{ member.goal }}</td>
+            <td>{{ member.status }}</td>
+            <td>{{ member.plan_name }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="report-section">
+    <div class="report-header">
+    <h2>Attendance Report</h2>
+
+    <a class="mini-export-btn"
+       href="{{ url_for('export_attendance') }}">
+       Export CSV
+    </a>
+    </div>
+    <table>
+        <tr>
+            <th>S.No.</th>
+            <th>Member</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for record in attendance_report %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ record.name }}</td>
+            <td>{{ record.attendance_date }}</td>
+            <td>{{ record.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="report-section">
+    <div class="report-header">
+    <h2>Fitness Progress Report</h2>
+
+    <a class="mini-export-btn"
+       href="{{ url_for('export_fitness') }}">
+       Export CSV
+    </a>
+    </div>
+    <table>
+        <tr>
+            <th>S.No.</th>
+            <th>Member</th>
+            <th>Height</th>
+            <th>Weight</th>
+            <th>BMI</th>
+            <th>Goal</th>
+            <th>Date</th>
+        </tr>
+
+        {% for record in fitness_report %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ record.name }}</td>
+            <td>{{ record.height }} m</td>
+            <td>{{ record.weight }} kg</td>
+            <td>{{ record.bmi }}</td>
+            <td>{{ record.goal }}</td>
+            <td>{{ record.record_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="report-section">
+    <div class="report-header">
+    <h2>Payment Report</h2>
+
+    <a class="mini-export-btn"
+       href="{{ url_for('export_payments') }}">
+       Export CSV
+    </a>
+    </div>
+    <table>
+        <tr>
+            <th>S.No.</th>
+            <th>Member</th>
+            <th>Plan</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for payment in payment_report %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ payment.name }}</td>
+            <td>{{ payment.plan_name }}</td>
+            <td>₹{{ payment.amount }}</td>
+            <td>
+                {% if payment.payment_status == 'Pending' %}
+                    Due: {{ payment.due_date }}
+                {% else %}
+                    Paid: {{ payment.payment_date }}
+                {% endif %}
+            </td>
+            <td>{{ payment.payment_status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

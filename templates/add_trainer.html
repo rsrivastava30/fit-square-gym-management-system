@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Add Trainer</h1>
+        <p>Add trainer details for gym management records</p>
+    </div>
+</div>
+
+<form method="POST" class="form-box">
+    <input type="text" name="trainer_name" placeholder="Trainer Name" required>
+
+    <select name="specialization" required>
+        <option value="">Select Specialization</option>
+        <option value="Strength Training">Strength Training</option>
+        <option value="Weight Loss">Weight Loss</option>
+        <option value="CrossFit">CrossFit</option>
+        <option value="Yoga and Flexibility">Yoga and Flexibility</option>
+        <option value="General Fitness">General Fitness</option>
+    </select>
+
+    <input type="text" name="phone" placeholder="Phone Number" required>
+    <input type="number" name="experience" placeholder="Experience in Years" required>
+
+    <button type="submit">Save Trainer</button>
+</form>
+
+{% endblock %}

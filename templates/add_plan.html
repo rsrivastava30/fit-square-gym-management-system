@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Add Membership Plan</h1>
+        <p>Create new gym membership plans for members</p>
+    </div>
+</div>
+
+<form method="POST" class="form-box">
+    <input type="text" name="plan_name" placeholder="Plan Name" required>
+    <input type="number" name="duration_months" placeholder="Duration in Months" required>
+    <input type="number" name="fees" placeholder="Fees Amount" required>
+
+    <button type="submit">Save Plan</button>
+</form>
+
+{% endblock %}

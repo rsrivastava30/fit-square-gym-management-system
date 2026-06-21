@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Add Member</h1>
+        <p>Create a new member profile and assign membership details</p>
+    </div>
+</div>
+
+
+<h1>Add Member</h1>
+
+<form method="POST" class="form-box">
+    <input type="text" name="name" placeholder="Member Name" required>
+    <input type="number" name="age" placeholder="Age" required>
+
+    <select name="gender" required>
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+    </select>
+
+    <input type="text" name="phone" placeholder="Phone Number" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="date" name="join_date" required>
+
+    <select name="goal" required>
+        <option value="">Select Fitness Goal</option>
+        <option value="Weight Loss">Weight Loss</option>
+        <option value="Muscle Gain">Muscle Gain</option>
+        <option value="General Fitness">General Fitness</option>
+    </select>
+
+    <select name="status" required>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+    </select>
+
+    <select name="plan_id" required>
+        <option value="">Select Membership Plan</option>
+        {% for plan in plans %}
+        <option value="{{ plan.plan_id }}">{{ plan.plan_name }} - ₹{{ plan.fees }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Save Member</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fit Square</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="/static/images/logo.png?v=25" type="image/png">
+    <link rel="shortcut icon" href="/static/images/logo.png?v=25" type="image/png">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">🏋️ Fit Square</div>
+
+        <a class="{% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+
+        <a class="{% if request.endpoint in ['members', 'add_member'] %}active{% endif %}" href="{{ url_for('members') }}">👥 Members</a>
+
+        <a class="{% if request.endpoint in ['trainers', 'add_trainer'] %}active{% endif %}" href="{{ url_for('trainers') }}">💪 Trainers</a>
+
+        <a class="{% if request.endpoint in ['plans', 'add_plan'] %}active{% endif %}" href="{{ url_for('plans') }}">📋 Plans</a>
+
+        <a class="{% if request.endpoint in ['payments', 'add_payment'] %}active{% endif %}" href="{{ url_for('payments') }}">💰 Payments</a>
+
+        <a class="{% if request.endpoint in ['attendance', 'add_attendance'] %}active{% endif %}" href="{{ url_for('attendance') }}">📅 Attendance</a>
+
+        <a class="{% if request.endpoint in ['fitness', 'add_fitness'] %}active{% endif %}" href="{{ url_for('fitness') }}">📈 Fitness</a>
+
+        <a class="{% if request.endpoint == 'analytics' %}active{% endif %}" href="{{ url_for('analytics') }}">📊 Analytics</a>
+        
+        <a class="{% if request.endpoint == 'reports' %}active{% endif %}" href="{{ url_for('reports') }}">📄 Reports</a>
+
+        <a class="logout" href="{{ url_for('logout') }}">🚪 Logout</a>
+
+        <div class="sidebar-footer">
+            FitPulse v1.0<br>
+            MCA Major Project 2025-26
+        </div>
+
+    </aside>
+
+    <main class="main-content page-transition">
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+</body>
+</html>

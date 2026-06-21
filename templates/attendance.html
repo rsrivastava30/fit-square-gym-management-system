@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Attendance Management</h1>
+        <p>Record and monitor daily gym member attendance</p>
+    </div>
+</div>
+
+<a class="btn" href="{{ url_for('add_attendance') }}">+ Mark Attendance</a>
+
+<div class="filter-panel">
+    <input type="text" id="attendanceSearch" placeholder="Search instantly by member, date or status...">
+
+    <select id="attendanceStatusFilter">
+        <option value="">All Status</option>
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+    </select>
+</div>
+
+<table id="attendanceTable">
+    <tr>
+        <th>S.No.</th>
+        <th>Member Name</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for record in attendance_records %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ record.name }}</td>
+        <td>{{ record.attendance_date }}</td>
+        <td>
+            {% if record.status == 'Present' %}
+            <span class="badge-success">Present</span>
+            {% else %}
+            <span class="badge-danger">Absent</span>
+            {% endif %}
+        </td>
+        <td>
+            <a class="delete-btn"
+               href="{{ url_for('delete_attendance', attendance_id=record.attendance_id) }}"
+               onclick="return confirm('Delete this attendance record?')">
+               Delete
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script>
+const attendanceSearch = document.getElementById("attendanceSearch");
+const attendanceStatusFilter = document.getElementById("attendanceStatusFilter");
+const attendanceRows = document.querySelectorAll("#attendanceTable tr:not(:first-child)");
+
+function filterAttendance() {
+    const searchText = attendanceSearch.value.toLowerCase();
+    const statusValue = attendanceStatusFilter.value.toLowerCase();
+
+    attendanceRows.forEach(row => {
+        const rowText = row.innerText.toLowerCase();
+        const status = row.children[3].innerText.toLowerCase();
+
+        const searchMatch = rowText.includes(searchText);
+        const statusMatch = !statusValue || status === statusValue;
+
+        row.style.display = searchMatch && statusMatch ? "" : "none";
+    });
+}
+
+attendanceSearch.addEventListener("input", filterAttendance);
+attendanceStatusFilter.addEventListener("change", filterAttendance);
+</script>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="/static/images/logo.png?v=25" type="image/png">
+    <link rel="shortcut icon" href="/static/images/logo.png?v=25" type="image/png">
+</head>
+<body class="login-body">
+
+<div class="login-container">
+    <div class="login-info">
+        <h1>🏋️ Fit Square</h1>
+        <h2>Fitness Analytics Platform</h2>
+        <p>Manage members, track fitness progress, and analyze gym performance from one premium dashboard.</p>
+
+        <div class="features">
+            <span>📊 Analytics</span>
+            <span>👥 Member Tracking</span>
+            <span>💰 Revenue Insights</span>
+        </div>
+    </div>
+
+    <div class="login-box">
+        <h2>Admin Login</h2>
+        <p class="subtitle">Welcome back! Please login to continue.</p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login →</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
